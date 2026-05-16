@@ -42,7 +42,7 @@ export default function Dashboard() {
       } finally {
         setLoadingTasks(false);
       }
-    };
+    } ;
 
     fetchSkills();
     fetchTasks();
@@ -161,7 +161,6 @@ export default function Dashboard() {
             <p className="text-sm text-gray-400">{kpi.title}</p>
             <h2 className="text-4xl font-bold mt-2 text-white">{kpi.value}</h2>
 
-            {/* glow */}
             <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/20 rounded-full blur-3xl"></div>
           </motion.div>
         ))}
@@ -185,30 +184,40 @@ export default function Dashboard() {
                   idx
                 )} overflow-hidden`}
               >
-                <h3 className="text-xl font-bold mb-2">
+                {/* Delete Icon */}
+                <button
+                  onClick={() => {
+                    const confirmDelete = window.confirm(
+                      `Delete "${skill.skill_name}" skill?`
+                    );
+                    if (confirmDelete) {
+                      handleDeleteSkill(skill._id);
+                    }
+                  }}
+                  className="absolute top-4 right-4 text-white hover:text-red-300 transition text-lg font-bold cursor-pointer z-20"
+                  title="Delete Skill"
+                >
+                  🗑
+                </button>
+
+                {/* Skill Name */}
+                <h3 className="text-xl font-bold mb-4 pr-8">
                   {skill.skill_name || "Skill"}
                 </h3>
 
+                {/* Proficiency */}
                 <select
                   value={skill.proficiency}
                   onChange={(e) =>
                     updateSkillHandler(skill._id, e.target.value)
                   }
-                  className="mt-2 px-3 py-1 rounded-lg text-black text-sm font-semibold focus:ring-2 focus:ring-white/50 outline-none"
+                  className="mt-2 px-4 py-2 rounded-xl bg-white text-black text-sm font-semibold shadow-md focus:ring-2 focus:ring-white/50 outline-none"
                 >
                   <option value="Beginner">Beginner</option>
                   <option value="Intermediate">Intermediate</option>
                   <option value="Advanced">Advanced</option>
                 </select>
 
-                <button
-                  onClick={() => handleDeleteSkill(skill._id)}
-                  className="mt-3 text-red-100 hover:text-red-300 text-sm transition"
-                >
-                  Delete Skill
-                </button>
-
-                {/* glow */}
                 <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-white/20 blur-3xl rounded-full"></div>
               </motion.div>
             ))}

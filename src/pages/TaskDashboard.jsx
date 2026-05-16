@@ -129,10 +129,10 @@ export default function TaskDashboard() {
             {isAssigned && (
               <div className="mt-4 space-y-2">
                 <select
-                  value={task.status}
+                  value={task.status}   
                   onChange={(e) =>
                     handleStatusChange(task._id, e.target.value, task.status)
-                  }
+                  } 
                   className="w-full px-3 py-2 rounded-lg bg-white/10 text-white border border-white/20 focus:outline-none text-sm"
                 >
                   <option className="text-black" value="pending">
@@ -144,7 +144,7 @@ export default function TaskDashboard() {
                   <option className="text-black" value="completed">
                     Completed
                   </option>
-                </select>
+                </select> 
 
                 <button
                   onClick={() => handleDeleteTask(task._id)}
